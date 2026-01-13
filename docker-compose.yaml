@@ -1,0 +1,28 @@
+# actually the airflow is running from a docker container and the postgres also goana run from another container 
+# so both the containers need to be in the same network so that they can communicate with each other
+# for container to container interaction we create a Yaml file for docker compose
+
+
+version: '3'
+services:
+  postgres:
+    image: postgres:13
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+    volumes:   # for storing the data persistently
+      - postgres_data:/var/lib/postgresql/data
+    networks:  # connecting to the network
+      - airflow_network
+
+networks:
+  airflow_network:
+    external:false  # creating a new network
+  
+volumes:
+  postgres_data:
+    external: false # creating a new volume for persisting the data 
