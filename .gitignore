@@ -1,0 +1,24 @@
+# Astro / Airflow local stuff
+.astro/
+__pycache__/
+*.pyc
+.env
+airflow_settings.yaml
+airflow-webserver.pid
+airflow.cfg
+airflow.db
+logs/
+
+# Python venv
+.venv/
+venv/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Pytest / cache
+.pytest_cache/
