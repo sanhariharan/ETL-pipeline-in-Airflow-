@@ -15,7 +15,7 @@ The ETL pipeline is orchestrated in Airflow using a DAG (Directed Acyclic Graph)
 
 Key Components of the Project:
 - Airflow for orchestration and scheduling (DAGs, TaskFlow API, operators).
-- SimpleHttpOperator to call the NASA APOD API.
+- HttpOperator to call the NASA APOD API.
 - Postgres (Docker) as the destination database.
 - PostgresHook for loading data and managing connections.
 - Docker-compose to run Airflow and Postgres as services for a reproducible environment.
