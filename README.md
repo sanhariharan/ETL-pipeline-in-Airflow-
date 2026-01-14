@@ -27,27 +27,27 @@ The system is designed to mimic **real industry data engineering and MLOps pipel
 
 ## 🏗️ Architecture
 
-NASA EONET / APOD API
-|
-v
-Apache Airflow (Astro Runtime)
-|
-+--------------+
-| Extract |
-+--------------+
-|
-+--------------+
-| Transform |
-+--------------+
-|
-+--------------+
-| Load |
-| PostgreSQL |
-+--------------+
-|
-PostgreSQL
-(Local / AWS RDS)
-
+    NASA EONET / APOD API
+    |
+    v
+    Apache Airflow (Astro Runtime)
+    |
+    +--------------+
+    | Extract |
+    +--------------+
+    |
+    +--------------+
+    | Transform |
+    +--------------+
+    |
+    +--------------+
+    | Load |
+    | PostgreSQL |
+    +--------------+
+    |
+    PostgreSQL
+    (Local / AWS RDS)
+    
 
 
 ---
@@ -56,26 +56,26 @@ PostgreSQL
 
 The Airflow DAG orchestrates the following steps:
 
-### 1️⃣ Create Table (If Not Exists)
-- Uses `PostgresHook`
-- Ensures idempotent runs
-- Automatically prepares schema
-
-### 2️⃣ Extract
-- Uses `HttpOperator`
-- Fetches data from:
-  - NASA APOD API **or**
-  - NASA EONET Events API
-- Response is JSON
-
-### 3️⃣ Transform
-- Uses Airflow **TaskFlow API**
-- Cleans, normalizes, and selects fields
-- Limits number of records (cost control)
-
-### 4️⃣ Load
-- Inserts into PostgreSQL
-- Uses `ON CONFLICT DO NOTHING` to prevent duplicates
+  ### 1️⃣ Create Table (If Not Exists)
+  - Uses `PostgresHook`
+  - Ensures idempotent runs
+  - Automatically prepares schema
+  
+  ### 2️⃣ Extract
+  - Uses `HttpOperator`
+  - Fetches data from:
+    - NASA APOD API **or**
+    - NASA EONET Events API
+  - Response is JSON
+  
+  ### 3️⃣ Transform
+  - Uses Airflow **TaskFlow API**
+  - Cleans, normalizes, and selects fields
+  - Limits number of records (cost control)
+  
+  ### 4️⃣ Load
+  - Inserts into PostgreSQL
+  - Uses `ON CONFLICT DO NOTHING` to prevent duplicates
 
 ---
 
@@ -152,48 +152,38 @@ Airflow is the **industry standard orchestration engine** for:
 
 ### 1️⃣ Install Astro CLI
 
-curl -sSL https://install.astronomer.io | sudo bash
-2️⃣ Start Airflow
+    curl -sSL https://install.astronomer.io | sudo bash
 
-astro dev start
-Airflow UI: http://localhost:8080
+## 2️⃣ Start Airflow
 
-Postgres: localhost:5433
+    astro dev start
+    Airflow UI: http://localhost:8080
+    Postgres: localhost:5433
 
-##🔐 Airflow Connections
-PostgreSQL Connection
-Conn ID: my_postgres_connection
+## 🔐 Airflow Connections
+    PostgreSQL Connection
+    Conn ID: my_postgres_connection
+    Type: Postgres
+    Host: postgres (or RDS endpoint in cloud)
+    Schema: postgres
+    Login: postgres
+    Password: postgres
+    Port: 5432
 
-Type: Postgres
+## EONET API Connection
+    Conn ID: eonet_api
+    Type: HTTP
+    Host: https://eonet.gsfc.nasa.gov
 
-Host: postgres (or RDS endpoint in cloud)
+## ☁️ Cloud Deployment (Astro)
 
-Schema: postgres
-
-Login: postgres
-
-Password: postgres
-
-Port: 5432
-
-EONET API Connection
-Conn ID: eonet_api
-
-Type: HTTP
-
-Host: https://eonet.gsfc.nasa.gov
-
-☁️ Cloud Deployment (Astro)
-
-astro login
-astro deploy
-DAGs are tested before deploy
-
-Image is built & pushed automatically
-
-Airflow runs in Astro Cloud
-
-Database connects to AWS RDS
+    astro login
+    astro deploy
+    
+    DAGs are tested before deploy
+    Image is built & pushed automatically
+    Airflow runs in Astro Cloud
+    Database connects to AWS RDS
 
 
 ##🛢️ Database Schema
@@ -206,7 +196,7 @@ Database connects to AWS RDS
         event_date TIMESTAMP,
         source TEXT
 );
-##🧪 Verification
+## 🧪 Verification
     sql
     Copy code
     SELECT * FROM eonet_events;
